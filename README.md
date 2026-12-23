@@ -21,3 +21,7 @@ The project plan is available in the documentation folder.
 
 ## Developer
 Jackson Abraham Mussa
+## Live Website
+
+Visit the Tanga Technical School website:
+https://jacksonmussa131-tech.github.io/tanga-school-website/

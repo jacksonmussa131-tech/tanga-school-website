@@ -1,0 +1,519 @@
+
+/* ==========================
+   GENERAL STYLING
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f6f5;
+    color: #333;
+}
+
+
+/* ==========================
+   HEADER
+========================== */
+
+header {
+    background: #063b2c;
+    color: white;
+    padding: 15px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 4px;
+}
+
+.logo h2 {
+    font-size: 21px;
+}
+
+.logo p {
+    color: #f1c40f;
+    font-size: 13px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f1c40f;
+}
+
+
+/* ==========================
+   HOME IMAGE SLIDER
+========================== */
+
+.hero {
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    color: white;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    animation: slideShow 20s infinite;
+}
+
+.slide1 {
+    background-image:
+    url("images/sam_0564.webp");
+    animation-delay: 0s;
+}
+
+.slide2 {
+    background-image:
+    url("images/sam_0565.webp");
+    animation-delay: 5s;
+}
+
+.slide3 {
+    background-image:
+    url("images/sam_0566.webp");
+    animation-delay: 10s;
+}
+
+.slide4 {
+    background-image:
+    url("images/sam_0570.webp");
+    animation-delay: 15s;
+}
+
+@keyframes slideShow {
+
+    0% {
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    30% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 19px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    background: #f1c40f;
+    color: #063b2c;
+
+    padding: 13px 25px;
+    text-decoration: none;
+
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+
+/* SLIDER DOTS */
+
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    z-index: 3;
+
+    display: flex;
+    gap: 10px;
+}
+
+.slider-dots span {
+    width: 11px;
+    height: 11px;
+
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+
+    animation: dotShow 20s infinite;
+}
+
+.slider-dots span:nth-child(2) {
+    animation-delay: 5s;
+}
+
+.slider-dots span:nth-child(3) {
+    animation-delay: 10s;
+}
+
+.slider-dots span:nth-child(4) {
+    animation-delay: 15s;
+}
+
+@keyframes dotShow {
+
+    0%, 30%, 100% {
+        opacity: 0.5;
+    }
+
+    5%, 25% {
+        opacity: 1;
+        background: #f1c40f;
+    }
+
+}
+
+
+/* ==========================
+   GENERAL SECTIONS
+========================== */
+
+section:not(.hero) {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+section h2 {
+    color: #063b2c;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+
+/* ==========================
+   ABOUT SECTION
+========================== */
+
+.about {
+    background: white;
+}
+
+.about p {
+    max-width: 850px;
+    margin: auto;
+
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.about h3 {
+    color: #08734e;
+    margin-top: 25px;
+}
+
+
+/* ==========================
+   ACADEMICS
+========================== */
+
+.academics {
+    background: #e9f0ec;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+
+    width: 280px;
+    border-radius: 10px;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card h3 {
+    color: #08734e;
+    margin-bottom: 15px;
+}
+
+.card p {
+    line-height: 1.7;
+}
+
+
+/* ==========================
+   IMAGE GALLERY
+========================== */
+
+.gallery {
+    background: white;
+}
+
+.intro {
+    margin-bottom: 30px;
+    color: #666;
+}
+
+.gallery-container {
+    display: grid;
+
+    grid-template-columns:
+    repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.gallery-item {
+    background: #f4f4f4;
+
+    border-radius: 10px;
+    overflow: hidden;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+
+    transition: 0.3s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 220px;
+
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item h3 {
+    padding: 15px;
+    color: #063b2c;
+}
+
+
+/* ==========================
+   NEWS
+========================== */
+
+.news {
+    background: #e9f0ec;
+}
+
+.news-card {
+    background: white;
+
+    max-width: 700px;
+    margin: 20px auto;
+
+    padding: 25px;
+    border-radius: 8px;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.news-card h3 {
+    color: #08734e;
+    margin-bottom: 12px;
+}
+
+.news-card p {
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+
+/* ==========================
+   CONTACT
+========================== */
+
+.contact {
+    background: white;
+}
+
+.contact p {
+    margin: 15px;
+}
+
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer {
+    background: #063b2c;
+    color: white;
+
+    text-align: center;
+    padding: 30px 15px;
+
+    line-height: 1.9;
+}
+
+footer h3 {
+    margin-bottom: 10px;
+    color: #f1c40f;
+}
+
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 8px;
+        font-size: 14px;
+    }
+
+    .hero {
+        height: 400px;
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .logo h2 {
+        font-size: 17px;
+    }
+
+    .hero {
+        height: 350px;
+    }
+
+    .hero-content h1 {
+        font-size: 22px;
+    }
+
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+
+    section:not(.hero) {
+        padding: 40px 5%;
+    }
+
+}
